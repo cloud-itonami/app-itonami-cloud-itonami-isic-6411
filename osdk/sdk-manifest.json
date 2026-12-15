@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-641-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6411",
+  "ontologySha256": "f6ee5b974d8acb26aea7ac1358eee68f60d4e27d893a98a33e70f2f34b7f8173",
+  "ontologyMetadataSha256": "e2b0fc0824778dc0e9a778c995203f20e7bb133ab8584979d2c387e5d1c9a93e",
+  "sdkTreeSha256": "9fdae66b7d052535822b2e71be30fdd265848ca5ff35c039d7ce810b7746f9d5",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9605eea08468562f088b978a9e743978bf360335cb0f5a1cc506b5593ed849c7"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ac16453a4763da725e2fe1608bf500727ef9a8665523cccc249e0d1337c80d2d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "02e70abc1eda8c8a59ff0948cdb2d2bfb0e6464fd1cb5c78632dbedff8318160"
+    },
+    {
+      "path": "sdk/ontology/actions/admitMemberBank.ts",
+      "sha256": "fa848cdfe1b5b22e5005253ab63bfadb39fedece3fcfd26208738f9b708b759c"
+    },
+    {
+      "path": "sdk/ontology/actions/assessReserveCompliance.ts",
+      "sha256": "7aa917da53a991321e7c35440474d500d91dc9e1fab1bdbaae1f0c556f36d962"
+    },
+    {
+      "path": "sdk/ontology/actions/enforceGovernancePolicy.ts",
+      "sha256": "413b37b736f5148e363f815c635a45521d7b452b8f6521f171e5ccf9147713f7"
+    },
+    {
+      "path": "sdk/ontology/actions/openReserveAccount.ts",
+      "sha256": "2668b6c5fa37f579aa891c1a0d317b75bc5b0d83d8bfcbfea645dd40592dce9c"
+    },
+    {
+      "path": "sdk/ontology/actions/releaseSettlementBatch.ts",
+      "sha256": "e545aa9c43bf042d15873d39187409a32e34859a395e9fbd17d73af98b658a7a"
+    },
+    {
+      "path": "sdk/ontology/actions/screenCorrespondentDiligence.ts",
+      "sha256": "975b41bcef8ea215da7e82807d70b3c0f68f18be01f4a251c66407dbb72c7d36"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b26fa2528e2e72326f93e5695de90691824de3cbc5c0e74a295cad735ad46271"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3eb34faaf3a4064a021db692687acc9bdec7e66fa76bfabdb861dc29c8b0d014"
+    },
+    {
+      "path": "sdk/ontology/objects/CorrespondentBankingRecord.ts",
+      "sha256": "e2c6150c1e955f65902aee1c6c2336cdc6974eb48ce0e24259cc5872f5a359f8"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernancePolicy.ts",
+      "sha256": "b18947122ceadfb4652329dbe8a493c030c05ec1f1a4d0dc715e40cb265aedf6"
+    },
+    {
+      "path": "sdk/ontology/objects/MemberBank.ts",
+      "sha256": "749cf38c0fe2821b5059441ad239e74684f810862530b111b1f2636d85f837e5"
+    },
+    {
+      "path": "sdk/ontology/objects/ReserveAccount.ts",
+      "sha256": "60734dfd310dba61e1c67d191612b0917b13e1b6a86f1ed58fa965b99aca7507"
+    },
+    {
+      "path": "sdk/ontology/objects/ReserveRequirement.ts",
+      "sha256": "b83526e7a0e48a00d826625f4150aec48f3d69f67ec01f9f26be22af1b1dd6d9"
+    },
+    {
+      "path": "sdk/ontology/objects/SettlementBatch.ts",
+      "sha256": "f83da10b7563ed7f83bd48a1252b7d5b322616f84c968fd91b1ce735ee15fcaa"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
