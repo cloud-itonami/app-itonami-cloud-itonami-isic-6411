@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6411
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.centralbankingisic6411.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6411")
+  (:iri-base "https://itonami.cloud/ns/central-banking-isic-6411#")
+
+  (class :central-banking-isic-6411/MemberBank
+    (:extends [:kotoba/Resource])
+    (:implements [:central-banking-isic-6411/DomainGovernedArtifact])
+    (:primary-key :central-banking-isic-6411/entityId)
+    (:required [:central-banking-isic-6411/entityId :central-banking-isic-6411/bankName :central-banking-isic-6411/jurisdictionCode :central-banking-isic-6411/licenseStatus :central-banking-isic-6411/intakeTimestamp :central-banking-isic-6411/activeFlag])
+    (:invariant "A member bank must maintain reserve holdings at or above the requiredRatio defined by its active ReserveRequirement before any SettlementBat")
+    (:meaning "Autonomous governance agent that monitors reserve compliance, correspondent-banking risk, and settlement-batch release readiness across all"))
+
+  (class :central-banking-isic-6411/ReserveRequirement
+    (:extends [:kotoba/Resource])
+    (:implements [:central-banking-isic-6411/DomainGovernedArtifact])
+    (:primary-key :central-banking-isic-6411/entityId)
+    (:required [:central-banking-isic-6411/entityId :central-banking-isic-6411/jurisdictionCode :central-banking-isic-6411/requiredRatio :central-banking-isic-6411/effectiveDate :central-banking-isic-6411/assessmentStatus :central-banking-isic-6411/lastReviewed])
+    (:invariant "No SettlementBatch may include payment instructions routed through a CorrespondentBankingRecord whose screeningResult is 'flagged' or 'escal")
+    (:meaning "Screening gate that evaluates correspondent-banking relationships against due-diligence criteria and produces a risk score and screening res"))
+
+  (class :central-banking-isic-6411/CorrespondentBankingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:central-banking-isic-6411/DomainGovernedArtifact])
+    (:primary-key :central-banking-isic-6411/entityId)
+    (:required [:central-banking-isic-6411/entityId :central-banking-isic-6411/counterpartyName :central-banking-isic-6411/counterpartyJurisdiction :central-banking-isic-6411/screeningResult :central-banking-isic-6411/screeningTimestamp :central-banking-isic-6411/riskScore])
+    (:invariant "A MemberBank transitions through intake -> reserve-assessment -> correspondent-screening -> active phases, and cannot reach 'active' until a")
+    (:meaning "State-machine tracker that manages the lifecycle phases of member-bank admission, reserve-account opening, and settlement-batch processing."))
+
+  (class :central-banking-isic-6411/ReserveAccount
+    (:extends [:kotoba/Resource])
+    (:implements [:central-banking-isic-6411/DomainGovernedArtifact])
+    (:primary-key :central-banking-isic-6411/entityId)
+    (:required [:central-banking-isic-6411/entityId :central-banking-isic-6411/accountNumber :central-banking-isic-6411/openingDate :central-banking-isic-6411/currentBalance :central-banking-isic-6411/status :central-banking-isic-6411/activeFlag])
+    (:invariant "Every ActionType execution must produce a FactLedger entry with timestamp, actor identity, and before/after state of the targeted ObjectType")
+    (:meaning "Immutable audit ledger that records every state transition, compliance assessment, screening result, and settlement release as an append-onl"))
+
+  (class :central-banking-isic-6411/SettlementBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:central-banking-isic-6411/DomainGovernedArtifact])
+    (:primary-key :central-banking-isic-6411/entityId)
+    (:required [:central-banking-isic-6411/entityId :central-banking-isic-6411/batchReference :central-banking-isic-6411/totalAmount :central-banking-isic-6411/instructionCount :central-banking-isic-6411/releaseTimestamp :central-banking-isic-6411/releaseStatus])
+    (:invariant "The computed effectiveRatio must equal currentBalance divided by the member bank's total eligible deposit base, and any deviation exceeding")
+    (:meaning "Computational kernel that calculates effective reserve ratios, detects shortfalls, and projects compliance trajectories for member banks."))
+
+  (class :central-banking-isic-6411/GovernancePolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:central-banking-isic-6411/DomainGovernedArtifact])
+    (:primary-key :central-banking-isic-6411/entityId)
+    (:required [:central-banking-isic-6411/entityId :central-banking-isic-6411/policyName :central-banking-isic-6411/policyCategory :central-banking-isic-6411/version :central-banking-isic-6411/effectiveDate :central-banking-isic-6411/enforcementEnabled])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance policy document that defines the rules, thresholds, and escalation procedures managed by the central-bank reserve governor."))
+
+  (relation :central-banking-isic-6411/memberBankReserveRequirement
+    (:from :central-banking-isic-6411/MemberBank)
+    (:to :central-banking-isic-6411/ReserveRequirement)
+    (:foreign-key :central-banking-isic-6411/entityId))
+
+  (relation :central-banking-isic-6411/memberBankCorrespondentRecord
+    (:from :central-banking-isic-6411/MemberBank)
+    (:to :central-banking-isic-6411/CorrespondentBankingRecord)
+    (:foreign-key :central-banking-isic-6411/entityId))
+
+  (relation :central-banking-isic-6411/memberBankReserveAccount
+    (:from :central-banking-isic-6411/MemberBank)
+    (:to :central-banking-isic-6411/ReserveAccount)
+    (:foreign-key :central-banking-isic-6411/entityId))
+
+  (relation :central-banking-isic-6411/reserveAccountSettlementBatch
+    (:from :central-banking-isic-6411/ReserveAccount)
+    (:to :central-banking-isic-6411/SettlementBatch)
+    (:foreign-key :central-banking-isic-6411/entityId))
+
+  (relation :central-banking-isic-6411/governancePolicyReserveRequirement
+    (:from :central-banking-isic-6411/GovernancePolicy)
+    (:to :central-banking-isic-6411/ReserveRequirement)
+    (:foreign-key :central-banking-isic-6411/entityId))
+
+  (action :central-banking-isic-6411/admit-member-bank
+    (:target :central-banking-isic-6411/MemberBank)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new member bank into the central-banking system, validates licensing, and initiates reserve-account opening."))
+
+  (action :central-banking-isic-6411/assess-reserve-compliance
+    (:target :central-banking-isic-6411/ReserveRequirement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates a member bank's reserve holdings against the applicable reserve requirement ratio and updates the assessment status."))
+
+  (action :central-banking-isic-6411/screen-correspondent-diligence
+    (:target :central-banking-isic-6411/CorrespondentBankingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers automated due-diligence screening for a correspondent-banking relationship and records the screening result and risk score."))
+
+  (action :central-banking-isic-6411/open-reserve-account
+    (:target :central-banking-isic-6411/ReserveAccount)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Opens a new reserve account for a member bank, assigns an account number, and sets the initial status to open."))
+
+  (action :central-banking-isic-6411/release-settlement-batch
+    (:target :central-banking-isic-6411/SettlementBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Releases a settlement batch for interbank clearing after verifying approval status and reserve sufficiency."))
+
+  (action :central-banking-isic-6411/enforce-governance-policy
+    (:target :central-banking-isic-6411/GovernancePolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies a governance policy to all linked reserve requirements and correspondent records, triggering automated enforcement checks."))
+
+)
