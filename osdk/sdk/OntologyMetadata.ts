@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/central-banking-isic-6411-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/isic-6411-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-641-v1';
 /**
