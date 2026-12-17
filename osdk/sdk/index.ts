@@ -1,23 +1,16 @@
-export {
-  admitMemberBank,
-  assessReserveCompliance,
-  enforceGovernancePolicy,
-  openReserveAccount,
-  releaseSettlementBatch,
-  screenCorrespondentDiligence,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CorrespondentBankingRecord,
-  GovernancePolicy,
-  MemberBank,
-  ReserveAccount,
-  ReserveRequirement,
-  SettlementBatch,
+  RepositoryAnchor,
+  Isic6411ConceptNode,
+  Isic6411CrosswalkEdge,
+  Isic6411Receipt,
+  Isic6411SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
